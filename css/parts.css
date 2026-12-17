@@ -1,0 +1,123 @@
+/* 단추 · 카드 · 폼처럼 되풀이되는 작은 부품 */
+.button, .icon-button, .top-button, .filters button {
+  border: 0;
+  border-radius: 0.75rem;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, opacity 0.2s;
+}
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button-quiet { background: var(--card); color: var(--text); }
+.button:hover, .top-button:hover { transform: translateY(-2px); }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: var(--space-m); margin-top: var(--space-l); }
+
+.icon-button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  background: var(--card);
+  color: var(--text);
+}
+.icon-button:hover, .filters button:hover { background: var(--accent); color: var(--on-accent); }
+
+.top-button {
+  position: fixed;
+  right: var(--space-m);
+  bottom: var(--space-m);
+  padding: 0.7rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+}
+.top-button.visible { opacity: 1; visibility: visible; }
+
+/* 소개 · 기술 */
+.about { display: grid; gap: var(--space-l); }
+.about img { border-radius: 1.5rem; }
+.about p + p { margin-top: var(--space-m); }
+.skills { display: grid; gap: var(--space-l); }
+
+/* 프로젝트 — 칸 수가 폭에 따라 저절로 바뀌는 일이라 Grid */
+.section-note { margin-bottom: var(--space-m); color: var(--text-soft); }
+.filters { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-bottom: var(--space-l); }
+.filters button { min-height: 2.75rem; padding: 0 1rem; background: var(--card); color: var(--text); }
+.filters button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: var(--space-m);
+}
+.card {
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-4px); }
+.card p { margin-top: var(--space-s); color: var(--text-soft); overflow-wrap: anywhere; }
+
+.spinner::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.6em;
+  border: 3px solid var(--accent);
+  border-top-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.15em;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+.retry { margin-top: var(--space-m); }
+
+/* 문의 폼 */
+.contact-form { display: grid; max-width: 36rem; }
+.contact-form label { font-weight: 700; }
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 2px solid var(--text-soft);
+  border-radius: 0.6rem;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+.contact-form [aria-invalid="true"] { border-color: var(--error); }
+.field-error { min-height: 1.7em; margin-bottom: var(--space-s); color: var(--error); }
+.contact-form .button { justify-self: start; }
+.form-success { margin-top: var(--space-m); }
+
+/* 스크롤하면 나타나기 — .waiting은 js/page.js가 붙였다가 뗀다 */
+.reveal { transition: opacity 0.5s, transform 0.5s; }
+.reveal.waiting { opacity: 0; transform: translateY(24px); }
+
+@media (min-width: 768px) {
+  .about { grid-template-columns: 240px 1fr; align-items: center; }
+  .skills { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* 우리가 만든 것 — 칸 수가 폭에 따라 바뀌는 목록이라 Grid */
+.works {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--space-m);
+}
+.works li {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.works a { font-weight: 700; }
+.works p { margin-top: var(--space-s); color: var(--text-soft); }
