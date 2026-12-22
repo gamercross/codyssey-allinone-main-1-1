@@ -16,7 +16,7 @@
 | [포트폴리오](https://gamercross.github.io/) | 지금까지 만든 작품과 걸어온 길 |
 | [archi-board](https://gamercross.github.io/archi-board/) | 코드와 문서를 읽어 구조를 그림 한 장으로 그리는 보드 |
 | [Floe](https://github.com/gamercross/Final-Proj) | 다섯 명이 함께 만든, 바이브 코딩을 끝까지 돕는 데스크톱 앱(팀장) |
-| [knowledge-engine](https://github.com/gamercross/knowledge-engine) | 기록을 정보 → 지식으로 정리하는 Claude Code 스킬 모음 |
+| [knowledge-engine](https://gamercross.github.io/work/knowledge-engine/) | 기록을 정보 → 지식으로 정리하는 Claude Code 스킬 모음 |
 | [Codyssey 기록](https://github.com/gamercross/codyssey) | 코디세이 과정에서 만든 저장소를 차례로 잇는 곳 |
 | [LinkedIn](https://www.linkedin.com/in/leejaeyeub) | 경력 한 장 |
 | [GitHub](https://github.com/gamercross) | 공개 저장소 전부 |
